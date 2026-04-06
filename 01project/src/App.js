@@ -7,22 +7,41 @@ function App() {
   let [counter, setcounter] = useState(0)
   let [msg, setmsg] = useState("")
   const addvalue = () => {
-    counter += 1;
+    /* counter += 1;
     if (counter > 10) {
       counter = 10;
       setmsg("Max count is 10")
-    }
-    setcounter(counter)
+    } */
+    setcounter((prev) => {
+      if (prev >= 10) {
+        setmsg("Max count is 10");
+        return 10;
+      }
+      return prev + 1;
+    })
+    //setcounter(counter)
     console.log(counter)
+    //setcounter(counter + 1)
+    //console.log(counter);
+
   }
   const removevalue = () => {
-    counter -= 1
+    /* counter -= 1
     if (counter < 0) {
       counter = 0;
       setmsg("Min count is 0")
     }
     setcounter(counter)
     console.log(counter)
+    */
+    setcounter((prev) => {
+      if (prev <= 0) {
+        setmsg("Min count is 0")
+        return 0;
+      }
+      return prev - 1
+    })
+    console.log(counter);
   }
   return (
     <>
